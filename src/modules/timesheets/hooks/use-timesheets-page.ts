@@ -7,6 +7,7 @@ import { useTimesheetFilters } from './use-timesheet-filters';
 import { useTimesheetModal } from './use-timesheet-modal';
 import { useScrollLoadMore } from '@/hooks/use-scroll-load-more';
 import { useSelectedSupervisor, useHourlyRate, useSignature } from '@/hooks';
+import { useSignatureStatus } from '@/modules/settings/hooks/signature/use-signature-display-url';
 import {
   countUniqueTimesheetDays,
   groupTimesheetsByDate,
@@ -31,6 +32,7 @@ export function useTimesheetsPage() {
   });
 
   const { signatureUrl } = useSignature();
+  const { hasSignature } = useSignatureStatus(signatureUrl);
   const { selectedSupervisorId } = useSelectedSupervisor();
   const { hourlyRate } = useHourlyRate();
   const { closeMonth, isClosingMonth } = useCloseMonth({
@@ -41,7 +43,7 @@ export function useTimesheetsPage() {
   });
 
   const handleCloseMonth = useCallback(() => {
-    if (!signatureUrl) {
+    if (!signatureUrl || !hasSignature) {
       Modal.warning({
         title: 'Firma requerida',
         content: 'Debes subir tu firma en Configuración antes de cerrar el mes.',
@@ -74,7 +76,7 @@ export function useTimesheetsPage() {
       cancelText: 'Cancelar',
       onOk: () => closeMonth(),
     });
-  }, [closeMonth, hourlyRate, selectedSupervisorId, signatureUrl]);
+  }, [closeMonth, hasSignature, hourlyRate, selectedSupervisorId, signatureUrl]);
 
   const totalHours = sumTimesheetsHours(timesheets);
   const uniqueDays = countUniqueTimesheetDays(timesheets);
