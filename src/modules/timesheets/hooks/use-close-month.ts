@@ -6,18 +6,11 @@ import { useShowError } from '@/hooks';
 interface IUseCloseMonthParams {
   month: number;
   year: number;
-  hourlyRate: number;
   supervisorId?: string | null;
   signatureUrl: string | null;
 }
 
-export function useCloseMonth({
-  month,
-  year,
-  hourlyRate,
-  supervisorId,
-  signatureUrl,
-}: IUseCloseMonthParams) {
+export function useCloseMonth({ month, year, supervisorId, signatureUrl }: IUseCloseMonthParams) {
   const { createReport, isCreatingReport } = useCreateReport();
   const { showError } = useShowError();
 
@@ -28,13 +21,12 @@ export function useCloseMonth({
       createReport({
         month,
         year,
-        hourlyRate,
         supervisorId: supervisorId ?? undefined,
       });
     } catch (error) {
       showError(error as AxiosResponseError);
     }
-  }, [signatureUrl, month, year, hourlyRate, supervisorId, createReport, showError]);
+  }, [signatureUrl, month, year, supervisorId, createReport, showError]);
 
   return { closeMonth, isClosingMonth: isCreatingReport };
 }

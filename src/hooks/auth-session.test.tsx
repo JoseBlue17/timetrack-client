@@ -299,16 +299,16 @@ it('does not apply a pending profile mutation after switching accounts', async (
   expect(getAuthToken()).toBe('second');
 });
 
-it('isolates supervisor and hourly-rate preferences across accounts without remounting', () => {
+it('isolates supervisor preferences and reads the hourly rate from each profile', () => {
   const { result } = renderHook(
     () => ({ ...useAuth(), ...useHourlyRate(), ...useSelectedSupervisor() }),
     { wrapper: Wrapper },
   );
+  const userWithRate = { ...user, profile: { ...user.profile, hourlyRate: 75 } };
   act(() => {
-    result.current.onLogin({ token: 'a', user });
+    result.current.onLogin({ token: 'a', user: userWithRate });
   });
   act(() => {
-    result.current.setHourlyRate(75);
     result.current.setSelectedSupervisorId('supervisor-a');
   });
   expect(result.current.hourlyRate).toBe(75);
@@ -318,7 +318,7 @@ it('isolates supervisor and hourly-rate preferences across accounts without remo
   expect(result.current.hourlyRate).toBe(0);
   expect(result.current.selectedSupervisorId).toBeNull();
   act(() => {
-    result.current.onLogin({ token: 'a2', user });
+    result.current.onLogin({ token: 'a2', user: userWithRate });
   });
   expect(result.current.hourlyRate).toBe(75);
   expect(result.current.selectedSupervisorId).toBe('supervisor-a');

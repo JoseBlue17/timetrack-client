@@ -89,6 +89,17 @@ export interface ISupervisor {
   };
 }
 
+export interface IEmployeeRate {
+  id: string;
+  email: string;
+  profile: {
+    firstName: string;
+    lastName: string;
+    position?: string;
+    hourlyRate: number | null;
+  };
+}
+
 export interface ISlackProfile {
   slackUserId: string;
   name: string;

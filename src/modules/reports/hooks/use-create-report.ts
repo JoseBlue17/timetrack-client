@@ -13,7 +13,6 @@ interface ICreateReportPayload {
   month: number;
   year: number;
   supervisorId?: string;
-  hourlyRate: number;
 }
 
 export function useCreateReport() {
@@ -24,13 +23,12 @@ export function useCreateReport() {
 
   const { mutate: createReport, isPending: isCreatingReport } = useMutation({
     mutationFn: (payload: ICreateReportPayload) => {
-      const { month, year, supervisorId, hourlyRate } = payload;
+      const { month, year, supervisorId } = payload;
 
       return Http.post('/timesheets/close-month', {
         month,
         year,
         supervisorId,
-        hourlyRate,
       }).then(({ data }) => data);
     },
     onSuccess: () => {

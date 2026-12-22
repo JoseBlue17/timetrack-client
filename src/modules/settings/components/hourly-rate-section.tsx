@@ -1,10 +1,8 @@
-import { Button, InputNumber } from 'antd';
-import { DollarOutlined, SaveOutlined } from '@ant-design/icons';
-import { useHourlyRateDraft } from '../hooks/use-hourly-rate-draft';
+import { DollarOutlined } from '@ant-design/icons';
+import { useHourlyRate } from '@/hooks';
 
 export function HourlyRateSection() {
-  const { pendingHourlyRate, setPendingHourlyRate, hasChanges, isSaving, onSave } =
-    useHourlyRateDraft();
+  const { hourlyRate } = useHourlyRate();
 
   return (
     <section className="mb-4 mt-4 bg-white p-6 rounded-2xl border border-gray-200">
@@ -14,32 +12,19 @@ export function HourlyRateSection() {
       </h3>
 
       <p className="text-sm text-gray-500 mb-3">
-        Este valor se usará por defecto al registrar tus horas en tus timesheets.
-        <div className="border-b border-gray-200 mt-2"></div>
+        El administrador define este valor y se usa al generar tus reportes mensuales.
       </p>
+      <div className="border-b border-gray-200 mb-3"></div>
 
-      <div className="flex justify-between items-start">
-        <InputNumber
-          className="w-full max-w-xs"
-          placeholder="0.00"
-          min={0}
-          precision={2}
-          prefix="$"
-          value={pendingHourlyRate}
-          onChange={setPendingHourlyRate}
-        />
-
-        <Button
-          type="primary"
-          icon={<SaveOutlined />}
-          onClick={onSave}
-          disabled={!hasChanges}
-          loading={isSaving}
-          className="font-semibold"
-        >
-          Guardar cambios
-        </Button>
-      </div>
+      {hourlyRate > 0 ? (
+        <p className="text-2xl font-semibold text-gray-800 tabular-nums">
+          ${hourlyRate.toFixed(2)} <span className="text-sm font-normal text-gray-500">/ hora</span>
+        </p>
+      ) : (
+        <p className="text-sm text-amber-600">
+          Aún no tienes un costo por hora asignado. Pide al administrador que lo configure.
+        </p>
+      )}
     </section>
   );
 }
