@@ -1,10 +1,18 @@
 // Known backend bucket (storage.config + AWS_S3_BUCKET/AWS_REGION).
 const KNOWN_DOCUMENT_ORIGIN = 'https://digheondev.s3.us-east-1.amazonaws.com';
 
+const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+function isAllowedProtocol(url: URL): boolean {
+  return (
+    url.protocol === 'https:' || (url.protocol === 'http:' && LOOPBACK_HOSTS.has(url.hostname))
+  );
+}
+
 function httpsOrigin(value: string): string | undefined {
   try {
     const url = new URL(value);
-    return url.protocol === 'https:' && !url.username && !url.password ? url.origin : undefined;
+    return isAllowedProtocol(url) && !url.username && !url.password ? url.origin : undefined;
   } catch {
     return undefined;
   }
@@ -24,7 +32,7 @@ export function getDocumentUrl(
       KNOWN_DOCUMENT_ORIGIN,
       ...additionalOrigins.map((origin) => httpsOrigin(origin.trim())).filter(Boolean),
     ]);
-    if (url.protocol !== 'https:' || url.username || url.password || !allowed.has(url.origin))
+    if (!isAllowedProtocol(url) || url.username || url.password || !allowed.has(url.origin))
       return undefined;
     return url.href;
   } catch {
