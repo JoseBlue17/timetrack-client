@@ -27,8 +27,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Hoefler Text', 'Georgia', 'serif'],
-        hoefler: ['Hoefler Text', 'Georgia', 'serif'],
+        sans: ['Inter Variable', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono Variable', 'JetBrains Mono', 'ui-monospace', 'monospace'],
       },
     },
   },

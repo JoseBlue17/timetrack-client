@@ -7,6 +7,8 @@ import { ReactQueryProvider } from '@/providers/react-query-provider';
 import { AntDProvider } from '@/providers/antd-provider';
 import AppProvider from '@/contexts/app-provider';
 
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
 import '@/i18n';
 import './index.css';
 import App from './App.tsx';

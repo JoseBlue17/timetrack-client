@@ -1,5 +1,8 @@
 import type { ThemeConfig } from 'antd';
 
+const FONT_FAMILY =
+  "'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+
 export const themeConfig: ThemeConfig = {
   token: {
     colorPrimary: '#261f38',
@@ -24,7 +27,7 @@ export const themeConfig: ThemeConfig = {
     borderRadiusLG: 12,
     borderRadiusSM: 6,
 
-    fontFamily: '"Hoefler Text", Baskerville, Georgia, serif',
+    fontFamily: FONT_FAMILY,
     fontSize: 14,
     fontSizeLG: 16,
 
@@ -45,22 +48,18 @@ export const themeConfig: ThemeConfig = {
       borderRadiusLG: 12,
       controlHeight: 40,
       controlHeightLG: 48,
-      fontFamily: '"Hoefler Text", Baskerville, Georgia, serif',
     },
     InputNumber: {
       borderRadius: 8,
       controlHeight: 40,
-      fontFamily: '"Hoefler Text", Baskerville, Georgia, serif',
     },
     Select: {
       borderRadius: 8,
       controlHeight: 40,
-      fontFamily: '"Hoefler Text", Baskerville, Georgia, serif',
     },
     DatePicker: {
       borderRadius: 8,
       controlHeight: 40,
-      fontFamily: '"Hoefler Text", Baskerville, Georgia, serif',
     },
     Tabs: {
       inkBarColor: '#261f38',
