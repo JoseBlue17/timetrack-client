@@ -36,7 +36,6 @@ export function useTimesheetsPage() {
   const { closeMonth, isClosingMonth } = useCloseMonth({
     month: currentMonth,
     year: currentYear,
-    hourlyRate,
     supervisorId: selectedSupervisorId,
     signatureUrl,
   });
@@ -46,6 +45,15 @@ export function useTimesheetsPage() {
       Modal.warning({
         title: 'Firma requerida',
         content: 'Debes subir tu firma en Configuración antes de cerrar el mes.',
+      });
+      return;
+    }
+
+    if (hourlyRate <= 0) {
+      Modal.warning({
+        title: 'Costo por hora pendiente',
+        content:
+          'El administrador aún no ha configurado tu costo por hora. Pídele que lo haga antes de cerrar el mes.',
       });
       return;
     }
@@ -66,7 +74,7 @@ export function useTimesheetsPage() {
       cancelText: 'Cancelar',
       onOk: () => closeMonth(),
     });
-  }, [closeMonth, selectedSupervisorId, signatureUrl]);
+  }, [closeMonth, hourlyRate, selectedSupervisorId, signatureUrl]);
 
   const totalHours = sumTimesheetsHours(timesheets);
   const uniqueDays = countUniqueTimesheetDays(timesheets);

@@ -1,16 +1,17 @@
 import { useMemo } from 'react';
 import type { ReactNode } from 'react';
-import { LuWallet, LuFolder, LuClipboardList, LuUser } from 'react-icons/lu';
+import { LuWallet, LuFolder, LuClipboardList, LuUser, LuDollarSign } from 'react-icons/lu';
 import { ProjectsList } from '../components/projects-list';
 import { AdminReportsSettings } from '../components/admin-reports-settings';
 import { SupervisorSelection } from '../components/supervisor-selection';
 import { ProfileSettings } from '../components/profile-settings';
+import { EmployeeRatesSettings } from '../components/employee-rates-settings';
 import { WalletList } from '../components/wallets/wallet-list';
 import type { TabsProps } from 'antd';
 import { UserRole } from '@/enums';
 import type { UserRole as UserRoleType } from '@/enums';
 
-type SettingsTab = 'perfil' | 'wallets' | 'proyectos' | 'reportes';
+type SettingsTab = 'perfil' | 'wallets' | 'proyectos' | 'tarifas' | 'reportes';
 
 interface SettingsTabConfig {
   key: SettingsTab;
@@ -52,6 +53,17 @@ const ALL_SETTINGS_ITEMS: SettingsTabConfig[] = [
       </span>
     ),
     children: <ProjectsList />,
+  },
+  {
+    key: 'tarifas',
+    roles: [UserRole.Admin],
+    label: (
+      <span className="flex items-center gap-2">
+        <LuDollarSign />
+        Costo por hora
+      </span>
+    ),
+    children: <EmployeeRatesSettings />,
   },
   {
     key: 'reportes',
