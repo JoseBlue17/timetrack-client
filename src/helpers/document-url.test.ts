@@ -21,4 +21,19 @@ describe('document URL policy', () => {
       expect(getDocumentUrl(url, ['https://api.example.test'])).toBeUndefined();
     }
   });
+
+  it('allows plain HTTP only for a configured local API', () => {
+    const local = 'http://localhost:4000/files/abc?token=xyz';
+    expect(getDocumentUrl(local, ['http://localhost:4000'])).toBe(local);
+    expect(
+      getDocumentUrl('http://127.0.0.1:4000/files/abc', ['http://127.0.0.1:4000']),
+    ).toBeTruthy();
+    expect(getDocumentUrl(local, ['https://api.example.test'])).toBeUndefined();
+    expect(
+      getDocumentUrl('http://localhost:5000/files/abc', ['http://localhost:4000']),
+    ).toBeUndefined();
+    expect(
+      getDocumentUrl('http://api.example.test/x', ['http://api.example.test']),
+    ).toBeUndefined();
+  });
 });
