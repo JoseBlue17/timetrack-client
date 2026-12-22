@@ -8,6 +8,19 @@ ClockLedger is a web application designed to track working hours by project, gen
 
 > This repository contains the web client. The API is developed separately in `payment-system`.
 
+## 🚀 Live Demo
+
+**[Open ClockLedger](https://clockledger-client.clockledger.workers.dev/sign-in)** and sign in with one of these demo accounts:
+
+| Role       | Email                         | Password              |
+| ---------- | ----------------------------- | --------------------- |
+| Employee   | `empleado.demo@example.com`   | `ClockLedgerDemo2026` |
+| Supervisor | `supervisor.demo@example.com` | `ClockLedgerDemo2026` |
+
+Suggested flow: as the employee, upload a signature in **Settings**, log some hours, pick "Supervisor Demo" and close the month. Then sign in as the supervisor, upload a signature and approve the report to see the generated PDF.
+
+> The demo accounts are shared and their data may be reset at any time. Administrator access is not public; ask the maintainers if you need it.
+
 ## 🎯 The Problem It Solves
 
 Teams that work by the hour and get paid in USDT often juggle several disconnected tools: spreadsheets to log hours, documents to build monthly reports, chat messages to get approvals, and block explorers to confirm that a payment actually arrived. This process is slow, error-prone, and hard to audit.
@@ -43,17 +56,17 @@ The result is a clear, traceable history of hours, reports, and payments for eve
 
 ## 🛠️ Tech Stack
 
-| Category | Technology |
-| --- | --- |
-| Frontend | React 19 and TypeScript |
-| Development and Build | Vite |
+| Category                  | Technology                  |
+| ------------------------- | --------------------------- |
+| Frontend                  | React 19 and TypeScript     |
+| Development and Build     | Vite                        |
 | UI Components and Styling | Ant Design and Tailwind CSS |
-| Routing | React Router |
-| Server State and Caching | TanStack Query |
-| API Communication | Axios |
-| Forms and Validation | Ant Design Form and Yup |
-| Dates and Notifications | Day.js and Sonner |
-| Internationalization | i18next and react-i18next |
+| Routing                   | React Router                |
+| Server State and Caching  | TanStack Query              |
+| API Communication         | Axios                       |
+| Forms and Validation      | Ant Design Form and Yup     |
+| Dates and Notifications   | Day.js and Sonner           |
+| Internationalization      | i18next and react-i18next   |
 
 ## 🚀 Getting Started
 
@@ -95,16 +108,16 @@ The API must be running and configured to allow requests from the frontend origi
 
 ## 📦 Available Scripts
 
-| Command | Description |
-| --- | --- |
-| `yarn dev` | Starts the development server. |
-| `yarn build` | Checks TypeScript and generates the production build. |
-| `yarn preview` | Previews the production build locally. |
-| `yarn lint` | Runs ESLint. |
-| `yarn format` | Formats code using Prettier. |
-| `yarn test` | Runs the test suite once with Vitest. |
-| `yarn test:watch` | Runs Vitest in watch mode. |
-| `yarn test:coverage` | Runs the tests and generates a coverage report. |
+| Command              | Description                                           |
+| -------------------- | ----------------------------------------------------- |
+| `yarn dev`           | Starts the development server.                        |
+| `yarn build`         | Checks TypeScript and generates the production build. |
+| `yarn preview`       | Previews the production build locally.                |
+| `yarn lint`          | Runs ESLint.                                          |
+| `yarn format`        | Formats code using Prettier.                          |
+| `yarn test`          | Runs the test suite once with Vitest.                 |
+| `yarn test:watch`    | Runs Vitest in watch mode.                            |
+| `yarn test:coverage` | Runs the tests and generates a coverage report.       |
 
 ## 🌐 Deployment
 

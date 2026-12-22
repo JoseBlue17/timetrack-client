@@ -8,6 +8,19 @@ ClockLedger es una aplicación web que permite registrar horas de trabajo por pr
 
 > Este repositorio contiene el cliente web. La API se desarrolla por separado en `payment-system`.
 
+## 🚀 Demo en vivo
+
+**[Abrir ClockLedger](https://clockledger-client.clockledger.workers.dev/sign-in)** e inicia sesión con una de estas cuentas de demo:
+
+| Rol        | Correo                        | Contraseña            |
+| ---------- | ----------------------------- | --------------------- |
+| Empleado   | `empleado.demo@example.com`   | `ClockLedgerDemo2026` |
+| Supervisor | `supervisor.demo@example.com` | `ClockLedgerDemo2026` |
+
+Recorrido sugerido: como empleado, sube una firma en **Configuración**, registra algunas horas, elige a "Supervisor Demo" y cierra el mes. Después entra como supervisor, sube una firma y aprueba el reporte para ver el PDF generado.
+
+> Las cuentas de demo son compartidas y sus datos pueden reiniciarse en cualquier momento. El acceso de administrador no es público; pídelo a los responsables del proyecto si lo necesitas.
+
 ## 🎯 Problema que resuelve
 
 Los equipos que trabajan por horas y reciben sus pagos en USDT suelen depender de varias herramientas desconectadas: hojas de cálculo para registrar horas, documentos para armar los reportes mensuales, mensajes de chat para pedir aprobaciones y exploradores de bloques para confirmar que un pago realmente llegó. Este proceso es lento, propenso a errores y difícil de auditar.
@@ -23,9 +36,11 @@ El resultado es un historial claro y trazable de horas, reportes y pagos para to
 ## 📸 Vista previa
 
 ### Dashboard
+
 <img width="1855" height="969" alt="image" src="https://github.com/user-attachments/assets/199d9a88-164e-4c0f-87f5-dcee2aff66b8" />
 
 ### Registro de horas
+
 <img width="1911" height="958" alt="Captura de pantalla 2026-10-23 a la(s) 9 07 25 a m" src="https://github.com/user-attachments/assets/9b8a0c45-73e1-41b5-a32d-e1b05058f921" />
 
 ## ✨ Funcionalidades
@@ -41,17 +56,17 @@ El resultado es un historial claro y trazable de horas, reportes y pagos para to
 
 ## 🛠️ Tecnologías
 
-| Área | Tecnología |
-| --- | --- |
-| Interfaz | React 19 y TypeScript |
-| Desarrollo y compilación | Vite |
-| Componentes y estilos | Ant Design y Tailwind CSS |
-| Navegación | React Router |
-| Estado remoto y caché | TanStack Query |
-| Comunicación con la API | Axios |
-| Formularios y validación | Ant Design Form y Yup |
-| Fechas y notificaciones | Day.js y Sonner |
-| Internacionalización | i18next y react-i18next |
+| Área                     | Tecnología                |
+| ------------------------ | ------------------------- |
+| Interfaz                 | React 19 y TypeScript     |
+| Desarrollo y compilación | Vite                      |
+| Componentes y estilos    | Ant Design y Tailwind CSS |
+| Navegación               | React Router              |
+| Estado remoto y caché    | TanStack Query            |
+| Comunicación con la API  | Axios                     |
+| Formularios y validación | Ant Design Form y Yup     |
+| Fechas y notificaciones  | Day.js y Sonner           |
+| Internacionalización     | i18next y react-i18next   |
 
 ## 🚀 Inicio local
 
@@ -93,16 +108,16 @@ La API debe estar disponible y configurada para permitir solicitudes desde el or
 
 ## 📦 Comandos disponibles
 
-| Comando | Descripción |
-| --- | --- |
-| `yarn dev` | Inicia el servidor de desarrollo. |
-| `yarn build` | Comprueba TypeScript y genera la compilación de producción. |
-| `yarn preview` | Previsualiza la compilación de producción. |
-| `yarn lint` | Ejecuta ESLint. |
-| `yarn format` | Aplica formato con Prettier. |
-| `yarn test` | Ejecuta las pruebas una vez con Vitest. |
-| `yarn test:watch` | Ejecuta Vitest en modo observación. |
-| `yarn test:coverage` | Ejecuta las pruebas y genera un reporte de cobertura. |
+| Comando              | Descripción                                                 |
+| -------------------- | ----------------------------------------------------------- |
+| `yarn dev`           | Inicia el servidor de desarrollo.                           |
+| `yarn build`         | Comprueba TypeScript y genera la compilación de producción. |
+| `yarn preview`       | Previsualiza la compilación de producción.                  |
+| `yarn lint`          | Ejecuta ESLint.                                             |
+| `yarn format`        | Aplica formato con Prettier.                                |
+| `yarn test`          | Ejecuta las pruebas una vez con Vitest.                     |
+| `yarn test:watch`    | Ejecuta Vitest en modo observación.                         |
+| `yarn test:coverage` | Ejecuta las pruebas y genera un reporte de cobertura.       |
 
 ## 🌐 Despliegue
 
@@ -130,4 +145,3 @@ Para mantener la consistencia del proyecto:
 - Consultar [ARCHITECTURE.md](./ARCHITECTURE.md) para conocer las convenciones técnicas del proyecto.
 
 ---
-
