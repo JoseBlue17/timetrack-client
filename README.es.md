@@ -116,6 +116,7 @@ La API, desarrollada con NestJS y MongoDB, se administra y despliega de manera i
 
 ### Colaboradores
 
+- **Frontend:** [José Miguel Ramírez (@JoseBlue17)](https://github.com/JoseBlue17) — Desarrollo del cliente web con React y TypeScript.
 - **Backend:** [Samuel Ramírez (@SamuelR099)](https://github.com/SamuelR099) — Desarrollo de la API con NestJS y MongoDB.
 - **Diseño:** Jolie Alvarez — Diseño del logo y del fondo de la aplicación web.
 

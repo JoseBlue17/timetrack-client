@@ -118,6 +118,7 @@ The API, built with NestJS and MongoDB, is maintained and deployed independently
 
 ### Collaborators
 
+- **Frontend:** [José Miguel Ramírez (@JoseBlue17)](https://github.com/JoseBlue17) — web client development using React and TypeScript.
 - **Backend:** [Samuel Ramírez (@SamuelR099)](https://github.com/SamuelR099) — API development using NestJS and MongoDB.
 - **Design:** Jolie Alvarez — designed the logo and the web application background.
 
