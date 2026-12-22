@@ -1,8 +1,7 @@
 import { useCallback } from 'react';
 import { Modal } from 'antd';
 import { useAdminSignature } from '@/hooks';
-import { dataUrlToFile } from '@/tools';
-import { approveReportSchema, APPROVE_REPORT_SIGNATURE_REQUIRED } from '../components/validations';
+import { APPROVE_REPORT_SIGNATURE_REQUIRED } from '../components/validations';
 import { useApproveReport } from './use-approve-report';
 
 export function useApproveReportAction() {
@@ -11,7 +10,7 @@ export function useApproveReportAction() {
 
   const handleApprove = useCallback(
     (reportId: string) => {
-      if (!adminSignatureDataUrl || !approveReportSchema.isValidSync({ adminSignatureDataUrl })) {
+      if (!adminSignatureDataUrl?.trim()) {
         Modal.warning({
           title: 'Firma de aprobación requerida',
           content: APPROVE_REPORT_SIGNATURE_REQUIRED,
@@ -19,8 +18,7 @@ export function useApproveReportAction() {
         return;
       }
 
-      const file = dataUrlToFile(adminSignatureDataUrl, 'admin-signature.png');
-      approveReport({ reportId, file });
+      approveReport({ reportId });
     },
     [adminSignatureDataUrl, approveReport],
   );
