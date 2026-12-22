@@ -8,6 +8,18 @@ ClockLedger es una aplicación web que permite registrar horas de trabajo por pr
 
 > Este repositorio contiene el cliente web. La API se desarrolla por separado en `payment-system`.
 
+## 🎯 Problema que resuelve
+
+Los equipos que trabajan por horas y reciben sus pagos en USDT suelen depender de varias herramientas desconectadas: hojas de cálculo para registrar horas, documentos para armar los reportes mensuales, mensajes de chat para pedir aprobaciones y exploradores de bloques para confirmar que un pago realmente llegó. Este proceso es lento, propenso a errores y difícil de auditar.
+
+ClockLedger reúne todo el ciclo en un solo lugar:
+
+1. **Empleados** registran sus horas por proyecto y generan su reporte mensual.
+2. **Supervisores** revisan el reporte y lo aprueban o rechazan.
+3. **Administradores** registran el pago en USDT, cuya transacción puede verificarse desde la aplicación.
+
+El resultado es un historial claro y trazable de horas, reportes y pagos para todas las partes.
+
 ## 📸 Vista previa
 
 ### Dashboard
@@ -47,7 +59,7 @@ ClockLedger es una aplicación web que permite registrar horas de trabajo por pr
 
 - Node.js compatible con la versión de Vite utilizada en el proyecto.
 - Yarn Classic `1.22.22`.
-- Acceso a una instancia de la API de TimeTrack.
+- Acceso a una instancia de la API de ClockLedger.
 
 ### 1. Instalar dependencias
 
@@ -88,18 +100,27 @@ La API debe estar disponible y configurada para permitir solicitudes desde el or
 | `yarn preview` | Previsualiza la compilación de producción. |
 | `yarn lint` | Ejecuta ESLint. |
 | `yarn format` | Aplica formato con Prettier. |
+| `yarn test` | Ejecuta las pruebas una vez con Vitest. |
+| `yarn test:watch` | Ejecuta Vitest en modo observación. |
+| `yarn test:coverage` | Ejecuta las pruebas y genera un reporte de cobertura. |
 
 ## 🌐 Despliegue
 
-El frontend de TimeTrack está desplegado mediante **Cloudflare Workers**.
+El frontend de ClockLedger está desplegado mediante **Cloudflare Workers**.
 
-**Aplicación web:** [TimeTrack]()
+**Aplicación web:** [ClockLedger](https://clockledger-client.clockledger.workers.dev/sign-in)
 
 La API, desarrollada con NestJS y MongoDB, se administra y despliega de manera independiente.
 
 ## 🤝 Contribuciones y Colaboradores
 
-- Backend: Samuel Ramírez (@SamuelR099) — Desarrollo de la API con NestJS y MongoDB.
+### Colaboradores
+
+- **Frontend:** [José Miguel Ramírez (@JoseBlue17)](https://github.com/JoseBlue17) — Desarrollo del cliente web con React y TypeScript.
+- **Backend:** [Samuel Ramírez (@SamuelR099)](https://github.com/SamuelR099) — Desarrollo de la API con NestJS y MongoDB.
+- **Diseño:** Jolie Alvarez — Diseño del logo y del fondo de la aplicación web.
+
+### Guía de contribución
 
 Para mantener la consistencia del proyecto:
 
