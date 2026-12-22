@@ -8,6 +8,18 @@ ClockLedger is a web application designed to track working hours by project, gen
 
 > This repository contains the web client. The API is developed separately in `payment-system`.
 
+## 🎯 The Problem It Solves
+
+Teams that work by the hour and get paid in USDT often juggle several disconnected tools: spreadsheets to log hours, documents to build monthly reports, chat messages to get approvals, and block explorers to confirm that a payment actually arrived. This process is slow, error-prone, and hard to audit.
+
+ClockLedger brings the whole cycle into a single place:
+
+1. **Employees** log their hours by project and generate their monthly report.
+2. **Supervisors** review the report and approve or reject it.
+3. **Administrators** register the USDT payment, and its transaction can be verified from the app.
+
+The result is a clear, traceable history of hours, reports, and payments for everyone involved.
+
 ## 📸 Preview
 
 ### Dashboard
@@ -49,7 +61,7 @@ ClockLedger is a web application designed to track working hours by project, gen
 
 - A Node.js version compatible with the project's Vite version.
 - Yarn Classic `1.22.22`.
-- Access to a running TimeTrack API instance.
+- Access to a running ClockLedger API instance.
 
 ### 1. Install Dependencies
 
@@ -90,6 +102,9 @@ The API must be running and configured to allow requests from the frontend origi
 | `yarn preview` | Previews the production build locally. |
 | `yarn lint` | Runs ESLint. |
 | `yarn format` | Formats code using Prettier. |
+| `yarn test` | Runs the test suite once with Vitest. |
+| `yarn test:watch` | Runs Vitest in watch mode. |
+| `yarn test:coverage` | Runs the tests and generates a coverage report. |
 
 ## 🌐 Deployment
 
@@ -104,6 +119,7 @@ The API, built with NestJS and MongoDB, is maintained and deployed independently
 ### Collaborators
 
 - **Backend:** [Samuel Ramírez (@SamuelR099)](https://github.com/SamuelR099) — API development using NestJS and MongoDB.
+- **Design:** Jolie Alvarez — designed the logo and the web application background.
 
 ### Contribution Guidelines
 
