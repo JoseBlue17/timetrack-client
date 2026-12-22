@@ -108,7 +108,7 @@ La API debe estar disponible y configurada para permitir solicitudes desde el or
 
 El frontend de ClockLedger está desplegado mediante **Cloudflare Workers**.
 
-**Aplicación web:** [ClockLedger]()
+**Aplicación web:** [ClockLedger](https://clockledger-client.clockledger.workers.dev/sign-in)
 
 La API, desarrollada con NestJS y MongoDB, se administra y despliega de manera independiente.
 
