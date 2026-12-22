@@ -24,7 +24,10 @@
 
   --shadow-card: 0 20px 60px -15px rgba(255, 255, 255, 0.35);
 
-  --font-sans: "Hoefler Text", Baskerville, Georgia, serif;
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:
+    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
 }
 
 @utility field-shadow {
@@ -54,7 +57,13 @@ body,
 
 body {
   font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+.ant-table,
+.ant-statistic-content,
+.ant-input-number {
+  font-variant-numeric: tabular-nums;
+}
